@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HogarOS | Mobile Ready</title>
+    <title>HogarOS | Corregido</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -14,16 +14,11 @@
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: white; margin: 0; padding: 0;
             background-image: radial-gradient(at 0% 0%, hsla(263,45%,20%,1) 0, transparent 50%);
-            min-height: 100vh; padding-bottom: 80px; /* Espacio para el menú inferior */
+            min-height: 100vh; padding-bottom: 80px;
         }
         
-        /* Contenedor principal adaptable */
-        .layout { 
-            max-width: 1200px; margin: auto; display: grid; 
-            grid-template-columns: 280px 1fr; gap: 20px; padding: 20px; 
-        }
+        .layout { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 280px 1fr; gap: 20px; padding: 20px; }
 
-        /* Menú lateral (Escritorio) que se vuelve barra (Móvil) */
         .sidebar { 
             background: rgba(255,255,255,0.03); backdrop-filter: blur(10px); padding: 25px; 
             border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); height: fit-content; 
@@ -37,13 +32,11 @@
 
         .main { display: flex; flex-direction: column; gap: 20px; }
         
-        /* Banner adaptable */
         .banner {
             width: 100%; height: 160px; border-radius: 25px; overflow: hidden; position: relative;
             background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80');
             background-size: cover; background-position: center; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box;
         }
-        .banner h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
 
         .glass-card { background: var(--card); padding: 20px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.05); }
         .achievement-zone { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
@@ -56,42 +49,43 @@
         
         input, select { 
             background: #1e293b; border: 1px solid rgba(255,255,255,0.2); 
-            padding: 12px; border-radius: 12px; color: white; font-size: 16px; /* Evita zoom automático en iOS */
+            padding: 12px; border-radius: 12px; color: white; font-size: 16px;
             outline: none; font-family: inherit; width: 100%; box-sizing: border-box;
         }
-        select option { background: #1e293b; color: white; }
 
         .btn-cta { 
             background: var(--accent); color: white; border: none; padding: 12px 20px; 
             border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%;
         }
 
-        .list-item { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .mes-badge { font-size: 0.6rem; background: var(--accent); padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
+        .list-item { 
+            background: rgba(255,255,255,0.03); padding: 12px 15px; border-radius: 15px; 
+            margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; 
+        }
 
-        /* --- ADAPTACIÓN MÓVIL (PANTALLAS < 900px) --- */
+        .btn-del {
+            background: rgba(244, 63, 94, 0.1); color: var(--danger); border: none;
+            padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+        }
+
+        .house-card {
+            background: var(--card); padding: 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
         @media (max-width: 900px) {
-            .layout { grid-template-columns: 1fr; padding: 10px; margin-top: 10px; }
-            
+            .layout { grid-template-columns: 1fr; padding: 10px; }
             .sidebar {
                 position: fixed; bottom: 0; left: 0; right: 0; top: auto;
-                border-radius: 20px 20px 0 0; border: none; border-top: 1px solid rgba(255,255,255,0.1);
+                border-radius: 20px 20px 0 0; border-top: 1px solid rgba(255,255,255,0.1);
                 padding: 10px; display: flex; justify-content: space-around;
                 background: rgba(30, 41, 59, 0.95);
             }
-            .sidebar h2, .sidebar .sidebar-wallet { display: none; } /* Ocultamos título y hucha en el menú inferior */
-            
-            .nav-btn { flex-direction: column; gap: 4px; padding: 8px; font-size: 0.6rem; margin: 0; }
-            .nav-btn span { font-size: 1.2rem; } /* Iconos más grandes */
-
-            /* Mostramos la hucha dentro del Dashboard en móvil */
+            .sidebar h2, .sidebar .sidebar-wallet { display: none; }
+            .nav-btn { flex-direction: column; gap: 4px; padding: 8px; font-size: 0.6rem; }
             .mobile-wallet { display: block !important; margin-bottom: 20px; }
-            
-            .achievement-zone { grid-template-columns: 1fr; } /* Pilas las stats en vertical */
-            .banner { height: 120px; }
-            .banner h1 { font-size: 1.4rem; }
+            .achievement-zone { grid-template-columns: 1fr; }
         }
-
         .mobile-wallet { display: none; }
     </style>
 </head>
@@ -103,33 +97,31 @@
         <nav style="display: contents;">
             <div class="nav-btn active" onclick="go(0, 'dash')"><span>📊</span>Inicio</div>
             <div class="nav-btn" onclick="go(1, 'lista')"><span>🛒</span>Compras</div>
-            <div class="nav-btn" onclick="go(2, 'flujo')"><span>💰</span>Ingresos y Retiradas</div>
-            <div class="nav-btn" onclick="go(3, 'ev')"><span>📅</span>Eventos</div>
-            <div class="nav-btn" onclick="go(4, 'casas')"><span>🏠</span>Nuestras Casas</div>
+            <div class="nav-btn" onclick="go(2, 'flujo')"><span>💰</span>Caja</div>
+            <div class="nav-btn" onclick="go(3, 'ev')"><span>📅</span>Agenda</div>
+            <div class="nav-btn" onclick="go(4, 'casas')"><span>🏠</span>Casas</div>
         </nav>
         
         <div class="sidebar-wallet" style="margin-top: 30px; padding: 15px; background: rgba(139, 92, 246, 0.1); border-radius: 20px;">
-            <p style="font-size: 0.65rem; color: var(--accent); font-weight: 800; text-transform: uppercase; margin-bottom: 5px;">AÑADIR AHORRO</p>
+            <p style="font-size: 0.65rem; color: var(--accent); font-weight: 800; text-transform: uppercase; margin-bottom: 5px;">HUCHA CASA</p>
             <p style="font-size: 1.4rem; font-weight: 800; margin-bottom: 10px;" id="side-ahorro">0€</p>
             <input type="number" id="input-ahorro-side" placeholder="€" style="margin-bottom: 10px;">
             <div style="display: flex; gap: 5px;">
-                <button onclick="fnTraspasarAhorro('sumar', 'input-ahorro-side')" style="flex:1; background: var(--success); border:none; color:white; border-radius:8px; padding:10px; cursor:pointer; font-weight:bold">+</button>
-                <button onclick="fnTraspasarAhorro('restar', 'input-ahorro-side')" style="flex:1; background: var(--danger); border:none; color:white; border-radius:8px; padding:10px; cursor:pointer; font-weight:bold">-</button>
+                <button onclick="fnTraspasarAhorro('sumar', 'input-ahorro-side')" style="flex:1; background: var(--success); border:none; color:white; border-radius:8px; padding:10px; cursor:pointer;">+</button>
+                <button onclick="fnTraspasarAhorro('restar', 'input-ahorro-side')" style="flex:1; background: var(--danger); border:none; color:white; border-radius:8px; padding:10px; cursor:pointer;">-</button>
             </div>
         </div>
     </aside>
 
     <main class="main">
-        <div class="banner"><h1>Nuestro Sueño en Construcción 🏠</h1></div>
+        <div class="banner"><h1>Nuestro Sueño 🏠</h1></div>
 
         <div class="mobile-wallet glass-card">
-            <p style="font-size: 0.7rem; color: var(--accent); font-weight: 800; margin: 0 0 10px 0;">AÑADIR AHORRO</p>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 15px;">
                 <span id="mobile-ahorro-txt" style="font-size: 1.5rem; font-weight: 800;">0€</span>
                 <div style="display: flex; gap: 5px; flex: 1; max-width: 200px;">
                     <input type="number" id="input-ahorro-mobile" placeholder="€" style="padding: 8px;">
                     <button onclick="fnTraspasarAhorro('sumar', 'input-ahorro-mobile')" style="background:var(--success); border:none; color:white; border-radius:8px; padding:10px;">+</button>
-                    <button onclick="fnTraspasarAhorro('restar', 'input-ahorro-mobile')" style="background:var(--danger); border:none; color:white; border-radius:8px; padding:10px;">-</button>
                 </div>
             </div>
         </div>
@@ -152,28 +144,24 @@
 
         <div id="dash" class="page active">
             <div class="glass-card" style="margin-bottom: 15px;">
-                <p style="font-size: 0.7rem; font-weight: 800; margin-bottom: 8px;">MES SELECCIONADO:</p>
                 <select id="select-mes" onchange="fnCambiarMesDirecto()"></select>
             </div>
             <div id="recientes-global"></div>
         </div>
 
         <div id="lista" class="page">
-            <div class="glass-card" style="margin-bottom: 15px;">
-                <p style="margin: 0 0 10px 0; font-weight: 700;">🛒 Compras <span class="mes-v"></span></p>
-                <div style="display: flex; gap: 8px;"><input type="text" id="in-pend"><button class="btn-cta" style="width:auto" onclick="fnAddLista()">+</button></div>
-                <div id="render-pend" style="margin-top: 15px;"></div>
-            </div>
             <div class="glass-card">
-                <p style="margin: 0 0 10px 0; font-weight: 700;">💵 Tickets de Compras</p>
-                <input type="text" id="t-desc" placeholder="Comercio" style="margin-bottom:10px">
-                <input type="number" id="t-monto" placeholder="Importe €" style="margin-bottom:10px">
-                <button class="btn-cta" style="background: var(--success)" onclick="fnRegistrarTicket()">Pagar Ticket</button>
+                <h3>🛒 Lista de Compra</h3>
+                <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                    <input type="text" id="in-pend" placeholder="Añadir artículo...">
+                    <button class="btn-cta" style="width:auto" onclick="fnAddLista()">+</button>
+                </div>
+                <div id="render-pend"></div>
             </div>
         </div>
 
         <div id="flujo" class="page">
-            <h3>💰 Movimientos <span class="mes-v"></span></h3>
+            <h3>💰 Movimientos</h3>
             <div class="glass-card" style="display: flex; flex-direction: column; gap: 10px;">
                 <input type="text" id="m-desc" placeholder="Concepto">
                 <input type="number" id="m-monto" placeholder="€">
@@ -184,16 +172,20 @@
         </div>
 
         <div id="ev" class="page">
-            <h3>📅 Agenda <span class="mes-v"></span></h3>
+            <h3>📅 Agenda</h3>
             <div class="glass-card" style="display: flex; flex-direction: column; gap: 10px;">
                 <input type="date" id="ev-f"><input type="text" id="ev-n" placeholder="Evento"><input type="number" id="ev-m" placeholder="€"><button class="btn-cta" onclick="fnAddEv()">Agendar</button></div>
             <div id="render-ev" style="margin-top: 20px;"></div>
         </div>
 
         <div id="casas" class="page">
-            <h3>🏠 Mis Casas</h3>
+            <h3>🏠 Candidatas</h3>
             <div class="glass-card" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-                <input type="text" id="h-n" placeholder="Nombre"><input type="number" id="h-p" placeholder="Precio"><input type="text" id="h-l" placeholder="Link"><button class="btn-cta" onclick="fnAddCasa()">Guardar</button></div>
+                <input type="text" id="h-n" placeholder="Nombre de la casa">
+                <input type="number" id="h-p" placeholder="Precio €">
+                <input type="text" id="h-l" placeholder="Link (opcional)">
+                <button class="btn-cta" onclick="fnAddCasa()">Guardar Casa</button>
+            </div>
             <div id="render-houses" style="display: grid; gap: 15px;"></div>
         </div>
     </main>
@@ -201,17 +193,23 @@
 
 <script>
     const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-    let db = JSON.parse(localStorage.getItem('hogar_vFinal_v11')) || {
-        ahorro: 0, 
-        mesActualIdx: new Date().getMonth(),
-        movimientos: [], pendientes: [], eventos: [], casas: [],       
-        historialChart: new Array(12).fill(0)
-    };
+    
+    // CARGA DE DATOS SEGURA
+    let db = JSON.parse(localStorage.getItem('hogar_vFinal_v12'));
+    
+    if (!db) {
+        db = {
+            ahorro: 0, 
+            mesActualIdx: new Date().getMonth(),
+            movimientos: [], pendientes: [], eventos: [], casas: [],        
+            historialChart: new Array(12).fill(0)
+        };
+    }
 
     let miChart;
 
     function save() {
-        localStorage.setItem('hogar_vFinal_v11', JSON.stringify(db));
+        localStorage.setItem('hogar_vFinal_v12', JSON.stringify(db));
         updateUI();
     }
 
@@ -225,6 +223,26 @@
         save();
     }
 
+    // --- FUNCIONES ELIMINAR ---
+    function deletePendiente(index) {
+        // Filtrar solo los del mes actual para que el index coincida o usar el index global
+        db.pendientes.splice(index, 1);
+        save();
+    }
+
+    function deleteCasa(index) {
+        db.casas.splice(index, 1);
+        save();
+    }
+
+    function deleteMov(index) {
+        if(confirm("¿Eliminar este movimiento?")) {
+            db.movimientos.splice(index, 1);
+            save();
+        }
+    }
+
+    // --- FUNCIONES AÑADIR ---
     function fnTraspasarAhorro(tipo, inputId) {
         const input = document.getElementById(inputId);
         const val = parseFloat(input.value);
@@ -242,15 +260,10 @@
 
     function fnAddLista() {
         const i = document.getElementById('in-pend');
-        if(i.value) { db.pendientes.push({ txt: i.value, mes: db.mesActualIdx }); i.value = ""; save(); }
-    }
-
-    function fnRegistrarTicket() {
-        const d = document.getElementById('t-desc').value, m = parseFloat(document.getElementById('t-monto').value);
-        if(d && !isNaN(m)) {
-            db.movimientos.unshift({ desc: "🛒 Ticket: " + d, monto: m, tipo: 'gasto', mes: db.mesActualIdx, fecha: new Date().toLocaleDateString() });
-            document.getElementById('t-desc').value = ""; document.getElementById('t-monto').value = "";
-            save();
+        if(i.value) { 
+            db.pendientes.push({ txt: i.value, mes: db.mesActualIdx }); 
+            i.value = ""; 
+            save(); 
         }
     }
 
@@ -263,6 +276,17 @@
         }
     }
 
+    function fnAddCasa() {
+        const n = document.getElementById('h-n').value, p = parseFloat(document.getElementById('h-p').value), l = document.getElementById('h-l').value;
+        if(n && !isNaN(p)) { 
+            db.casas.push({n, p, l}); 
+            document.getElementById('h-n').value = "";
+            document.getElementById('h-p').value = "";
+            document.getElementById('h-l').value = "";
+            save(); 
+        }
+    }
+
     function fnAddEv() {
         const n = document.getElementById('ev-n').value, m = parseFloat(document.getElementById('ev-m').value), f = document.getElementById('ev-f').value;
         if(n && !isNaN(m)) {
@@ -270,11 +294,6 @@
             db.movimientos.unshift({ desc: "📅 " + n, monto: m, tipo: 'gasto', mes: db.mesActualIdx, fecha: f });
             save();
         }
-    }
-
-    function fnAddCasa() {
-        const n = document.getElementById('h-n').value, p = parseFloat(document.getElementById('h-p').value), l = document.getElementById('h-l').value;
-        if(n && !isNaN(p)) { db.casas.push({n, p, l}); save(); }
     }
 
     function updateUI() {
@@ -295,22 +314,41 @@
         document.getElementById('bar-casa').style.width = Math.min((db.ahorro/30000)*100, 100) + '%';
         document.getElementById('bar-mes').style.width = ingresosMes > 0 ? Math.max(0, (disp/ingresosMes)*100) + '%' : '0%';
 
-        document.getElementById('render-pend').innerHTML = db.pendientes.filter(p => p.mes === mesActual).map(p => `<div class="list-item"><span>• ${p.txt}</span></div>`).join('');
-        document.getElementById('render-flujo').innerHTML = movimientosMes.map(m => `<div class="list-item"><span>${m.desc}</span><b style="color:${m.tipo === 'ingreso'?'var(--success)':'var(--danger)'}">${m.monto}€</b></div>`).join('');
-        document.getElementById('render-ev').innerHTML = db.eventos.filter(e => e.mes === mesActual).map(e => `<div class="list-item"><span>${e.n} (${e.f})</span><b>${e.m}€</b></div>`).join('');
-        
-        document.getElementById('recientes-global').innerHTML = db.movimientos.slice(0, 8).map(m => `
-            <div class="list-item">
-                <span style="font-size:0.8rem">${m.desc} <span class="mes-badge">${MESES[m.mes]}</span></span>
-                <b style="color:${m.tipo === 'ingreso'?'var(--success)':'var(--danger)'}">${m.monto}€</b>
+        // RENDER LISTA COMPRA CON ELIMINAR
+        document.getElementById('render-pend').innerHTML = db.pendientes
+            .map((p, index) => p.mes === mesActual ? `
+                <div class="list-item">
+                    <span>• ${p.txt}</span>
+                    <button class="btn-del" onclick="deletePendiente(${index})">🗑️</button>
+                </div>` : '').join('');
+
+        // RENDER MOVIMIENTOS
+        document.getElementById('render-flujo').innerHTML = db.movimientos
+            .map((m, index) => m.mes === mesActual ? `
+                <div class="list-item">
+                    <span>${m.desc}</span>
+                    <div style="display:flex; align-items:center; gap:10px">
+                        <b style="color:${m.tipo === 'ingreso'?'var(--success)':'var(--danger)'}">${m.monto}€</b>
+                        <button class="btn-del" onclick="deleteMov(${index})">×</button>
+                    </div>
+                </div>` : '').join('');
+
+        // RENDER CASAS CON ELIMINAR
+        document.getElementById('render-houses').innerHTML = db.casas.map((h, index) => `
+            <div class="house-card">
+                <div style="display:flex; justify-content:space-between; align-items:start">
+                    <h4 style="margin:0">${h.n}</h4>
+                    <button class="btn-del" onclick="deleteCasa(${index})">🗑️ Borrar</button>
+                </div>
+                <p style="color:var(--success); font-weight:800; font-size:1.2rem; margin:10px 0;">${h.p.toLocaleString()}€</p>
+                ${h.l ? `<a href="${h.l}" target="_blank" style="color:var(--accent); font-size:0.8rem; text-decoration:none;">🔗 Ver Anuncio</a>` : ''}
             </div>
         `).join('');
 
-        document.getElementById('render-houses').innerHTML = db.casas.map(h => `
-            <div class="house-card">
-                <h4 style="margin:0">${h.n}</h4>
-                <p style="color:var(--success); font-weight:800; font-size:1.2rem; margin:10px 0;">${h.p.toLocaleString()}€</p>
-                ${h.l ? `<a href="${h.l}" target="_blank" style="color:var(--accent); font-size:0.8rem; text-decoration:none;">🔗 Abrir anuncio</a>` : ''}
+        document.getElementById('recientes-global').innerHTML = db.movimientos.slice(0, 5).map(m => `
+            <div class="list-item">
+                <span style="font-size:0.8rem">${m.desc}</span>
+                <b style="color:${m.tipo === 'ingreso'?'var(--success)':'var(--danger)'}">${m.monto}€</b>
             </div>
         `).join('');
 
@@ -322,8 +360,23 @@
         if (miChart) miChart.destroy();
         miChart = new Chart(ctx, {
             type: 'bar',
-            data: { labels: MESES, datasets: [{ label: 'Ahorro', data: db.historialChart, backgroundColor: MESES.map((_, i) => i === db.mesActualIdx ? '#8b5cf6' : 'rgba(139, 92, 246, 0.2)'), borderRadius: 5 }] },
-            options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#94a3b8' } } } }
+            data: { 
+                labels: MESES, 
+                datasets: [{ 
+                    label: 'Ahorro', 
+                    data: db.historialChart, 
+                    backgroundColor: MESES.map((_, i) => i === db.mesActualIdx ? '#8b5cf6' : 'rgba(139, 92, 246, 0.2)'), 
+                    borderRadius: 5 
+                }] 
+            },
+            options: { 
+                responsive: true, 
+                plugins: { legend: { display: false } }, 
+                scales: { 
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } }, 
+                    x: { ticks: { color: '#94a3b8' } } 
+                } 
+            }
         });
     }
 
